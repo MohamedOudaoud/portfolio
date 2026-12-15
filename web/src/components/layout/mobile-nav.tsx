@@ -3,11 +3,20 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { navItems } from "./nav-items";
 
-/** Hamburger menu shown below the `md` breakpoint. */
-export function MobileNav() {
+export type NavItem = { href: string; label: string };
+
+type MobileNavProps = {
+  items: NavItem[];
+  navLabel: string;
+  openLabel: string;
+  closeLabel: string;
+};
+
+/** Hamburger menu shown below the `md` breakpoint. Labels arrive translated from the server. */
+export function MobileNav({ items, navLabel, openLabel, closeLabel }: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
@@ -26,7 +35,7 @@ export function MobileNav() {
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={open ? closeLabel : openLabel}
         onClick={() => setOpen((value) => !value)}
         className={buttonVariants({ variant: "ghost", size: "icon" })}
       >
@@ -35,15 +44,15 @@ export function MobileNav() {
 
       <nav
         id={panelId}
-        aria-label="Mobile"
+        aria-label={navLabel}
         hidden={!open}
         className="absolute inset-x-0 top-full border-b border-border bg-background"
       >
         <ul className="mx-auto flex max-w-5xl flex-col px-5 py-3 sm:px-8">
-          {navItems.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
+          {items.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
                 onClick={() => setOpen(false)}
                 className={cn(
                   "flex min-h-12 items-center rounded-control px-2 text-body text-muted",
@@ -51,7 +60,7 @@ export function MobileNav() {
                 )}
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

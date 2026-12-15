@@ -1,5 +1,6 @@
 import { Code, Mail } from "lucide-react";
 import { cacheLife } from "next/cache";
+import { getTranslations } from "next-intl/server";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons/brand-icons";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -15,14 +16,14 @@ async function currentYear() {
   return new Date().getFullYear();
 }
 
-const socials = [
-  { label: "GitHub", href: site.links.github, Icon: GitHubIcon },
-  { label: "LinkedIn", href: site.links.linkedin, Icon: LinkedInIcon },
-  { label: "Email", href: `mailto:${site.links.email}`, Icon: Mail },
-];
-
 export async function Footer() {
   const year = await currentYear();
+  const t = await getTranslations("footer");
+  const socials = [
+    { label: "GitHub", href: site.links.github, Icon: GitHubIcon },
+    { label: "LinkedIn", href: site.links.linkedin, Icon: LinkedInIcon },
+    { label: t("email"), href: `mailto:${site.links.email}`, Icon: Mail },
+  ];
 
   return (
     <footer className="border-t border-border">
@@ -56,7 +57,7 @@ export async function Footer() {
           className="inline-flex min-h-11 items-center gap-2 text-small text-muted transition-colors hover:text-foreground"
         >
           <Code aria-hidden className="size-4" />
-          View source
+          {t("viewSource")}
         </a>
       </Container>
     </footer>

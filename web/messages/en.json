@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "title": "Mohamed Oudaoud, full-stack engineer",
+    "description": "Portfolio of Mohamed Oudaoud, software engineering student at ENSA Agadir. Full-stack web development with Spring Boot and React, with an interest in AI."
+  },
+  "common": {
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "label": "Main",
+    "mobileLabel": "Mobile",
+    "home": "{name}, home",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "about": "About",
+    "projects": "Projects",
+    "experience": "Experience",
+    "skills": "Skills",
+    "contact": "Contact"
+  },
+  "theme": {
+    "toggle": "Switch between light and dark theme"
+  },
+  "localeSwitcher": {
+    "label": "Read this page in French",
+    "target": "Français"
+  },
+  "footer": {
+    "email": "Email",
+    "viewSource": "View source"
+  },
+  "home": {
+    "placeholderTitle": "The home page is being rebuilt.",
+    "placeholderBody": "Review the design system on the <link>style tile</link>."
+  }
+}

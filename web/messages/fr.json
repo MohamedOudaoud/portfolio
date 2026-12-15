@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "title": "Mohamed Oudaoud, ingénieur full-stack",
+    "description": "Portfolio de Mohamed Oudaoud, élève ingénieur en génie logiciel à l’ENSA Agadir. Développement web full-stack avec Spring Boot et React, avec un intérêt pour l’IA."
+  },
+  "common": {
+    "skipToContent": "Aller au contenu"
+  },
+  "nav": {
+    "label": "Principale",
+    "mobileLabel": "Mobile",
+    "home": "{name}, accueil",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "about": "À propos",
+    "projects": "Projets",
+    "experience": "Expérience",
+    "skills": "Compétences",
+    "contact": "Contact"
+  },
+  "theme": {
+    "toggle": "Basculer entre le thème clair et le thème sombre"
+  },
+  "localeSwitcher": {
+    "label": "Lire cette page en anglais",
+    "target": "English"
+  },
+  "footer": {
+    "email": "E-mail",
+    "viewSource": "Voir le code source"
+  },
+  "home": {
+    "placeholderTitle": "La page d’accueil est en cours de refonte.",
+    "placeholderBody": "Consultez le système de design sur la <link>planche de style</link>."
+  }
+}
