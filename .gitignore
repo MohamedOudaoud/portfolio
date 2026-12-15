@@ -41,3 +41,5 @@ Thumbs.db
 target/
 *.class
 .gradle/
+
+docs/plan-v1.md
