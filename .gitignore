@@ -43,3 +43,8 @@ target/
 .gradle/
 
 docs/plan-v1.md
+
+# Third-party Claude Code skills (installed locally, not part of the portfolio)
+.claude/skills/
+# ui-ux-pro-max generated design-system output
+design-system/
