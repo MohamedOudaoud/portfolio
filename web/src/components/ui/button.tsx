@@ -2,22 +2,23 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "ghost" | "on-field";
 type Size = "md" | "sm" | "icon";
 
 const base =
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] duration-200 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0";
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-medium whitespace-nowrap transition-colors duration-150 ease-out disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0";
 
 const variants: Record<Variant, string> = {
   primary: "bg-accent text-accent-foreground hover:bg-accent-strong",
-  secondary:
-    "border border-border-strong bg-surface text-foreground hover:border-accent hover:text-accent",
+  secondary: "border border-border-strong text-foreground hover:border-foreground",
   ghost: "text-muted hover:bg-surface-2 hover:text-foreground",
+  // For use on the solid `field` color block.
+  "on-field": "bg-on-field text-field hover:bg-field-muted",
 };
 
 const sizes: Record<Size, string> = {
-  md: "h-11 px-5 text-sm",
-  sm: "h-9 px-3.5 text-sm",
+  md: "h-11 px-5 text-body",
+  sm: "h-9 px-3.5 text-small",
   // 44×44 px: minimum comfortable touch target.
   icon: "size-11",
 };

@@ -5,38 +5,56 @@
 
 /*
  * Semantic color tokens.
- * Light values are the base; `.dark` overrides them (dark is the default theme).
- * Contrast (WCAG AA ≥ 4.5:1 for text) was checked for foreground/muted/accent
- * on background and surface in both themes.
+ *
+ * Neutrals are "ink": greys pulled slightly toward the accent hue instead of
+ * pure grey. The accent is Majorelle blue, used in two ways only:
+ *   - `accent` for interactive text and the primary button,
+ *   - `field` for the single solid color block on a page (the hero).
+ *
+ * Light is the base (`:root`, also `.light` so a light island can sit inside a
+ * dark page); `.dark` overrides it. Every text/background pair below is
+ * WCAG AA (≥ 4.5:1); `border-strong` is ≥ 3:1 for input outlines.
+ *   light: foreground 17.9, muted 6.6, accent 8.9 on background
+ *   dark:  foreground 15.7, muted 7.5, accent 8.4 on background
+ *   on-field 7.4 and field-muted 5.3 on field (both themes)
+ *   danger: 6.5 (light), 8.5 (dark) on background
  */
-:root {
-  --background: #f8fafa;
+:root,
+.light {
+  --background: #ffffff;
   --surface: #ffffff;
-  --surface-2: #eff3f4;
-  --border: #dbe3e6;
-  --border-strong: #c2ced2;
-  --foreground: #0b1215;
-  --muted: #4f5f67;
-  --accent: #0f766e;
-  --accent-strong: #115e59;
-  --accent-soft: color-mix(in oklab, #0f766e 12%, transparent);
+  --surface-2: #f4f4f7;
+  --border: #e4e3ec;
+  --border-strong: #8f8ca6;
+  --foreground: #16152b;
+  --muted: #5c5a72;
+  --accent: #3c2fc0;
+  --accent-strong: #2c2196;
+  --accent-soft: #ecebfc;
   --accent-foreground: #ffffff;
-  --glow: color-mix(in oklab, #14b8a6 18%, transparent);
+  --field: #4a3ccf;
+  --on-field: #ffffff;
+  --field-muted: #d9d5ff;
+  --danger: #b3261e;
+  color-scheme: light;
 }
 
 .dark {
-  --background: #07090b;
-  --surface: #0d1215;
-  --surface-2: #131a1e;
-  --border: #1e282d;
-  --border-strong: #2c3a41;
-  --foreground: #e6edf0;
-  --muted: #8b9ba4;
-  --accent: #2dd4bf;
-  --accent-strong: #5eead4;
-  --accent-soft: color-mix(in oklab, #2dd4bf 14%, transparent);
-  --accent-foreground: #04201c;
-  --glow: color-mix(in oklab, #2dd4bf 16%, transparent);
+  --background: #111024;
+  --surface: #17162e;
+  --surface-2: #1f1d3a;
+  --border: #2a2846;
+  --border-strong: #6b6890;
+  --foreground: #eceaf7;
+  --muted: #a4a1c0;
+  --accent: #aca3ff;
+  --accent-strong: #c9c3ff;
+  --accent-soft: #24214a;
+  --accent-foreground: #111024;
+  --field: #4a3ccf;
+  --on-field: #ffffff;
+  --field-muted: #d9d5ff;
+  --danger: #ff8f87;
   color-scheme: dark;
 }
 
@@ -52,21 +70,40 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
   --color-accent-foreground: var(--accent-foreground);
+  --color-field: var(--field);
+  --color-on-field: var(--on-field);
+  --color-field-muted: var(--field-muted);
+  --color-danger: var(--danger);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  /* Code only (snippets, commands). Never for labels or metadata. */
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
 }
 
 @theme {
-  /* Editorial display sizes, fluid between mobile and desktop. */
-  --text-display: clamp(2.75rem, 6vw + 1rem, 5.5rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.04em;
-  --text-title: clamp(1.875rem, 2.5vw + 1rem, 3rem);
-  --text-title--line-height: 1.1;
-  --text-title--letter-spacing: -0.03em;
+  /*
+   * Type scale: ratio 1.25 (major third) from a 17px body, with fluid top steps.
+   * Tight tracking only at display sizes, where the grotesk's spacing opens up.
+   */
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-lead: 1.3125rem;
+  --text-lead--line-height: 1.55;
+  --text-heading: 1.625rem;
+  --text-heading--line-height: 1.25;
+  --text-heading--letter-spacing: -0.01em;
+  --text-title: clamp(2rem, 1.5vw + 1.5rem, 2.625rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.02em;
+  --text-display: clamp(3rem, 7vw + 1rem, 6.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.035em;
 
-  --radius-card: 1rem;
+  /* Radius follows hierarchy: controls are tight, media is softer. */
+  --radius-control: 0.375rem;
+  --radius-card: 0.625rem;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -85,21 +122,18 @@
   }
 
   body {
-    @apply bg-background font-sans text-foreground antialiased;
-    font-feature-settings:
-      "ss01" 1,
-      "cv11" 1;
+    @apply bg-background font-sans text-body text-foreground antialiased;
   }
 
   ::selection {
-    background: var(--accent-soft);
-    color: var(--foreground);
+    background: var(--field);
+    color: var(--on-field);
   }
 
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 2px;
   }
 
   button:not(:disabled),

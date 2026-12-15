@@ -27,7 +27,7 @@ export async function Footer() {
   return (
     <footer className="border-t border-border">
       <Container className="flex flex-col items-center justify-between gap-6 py-10 sm:flex-row">
-        <p className="text-sm text-muted">
+        <p className="text-small text-muted">
           © {year} {site.name}
         </p>
 
@@ -53,7 +53,7 @@ export async function Footer() {
           href={site.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-accent"
+          className="inline-flex min-h-11 items-center gap-2 text-small text-muted transition-colors hover:text-foreground"
         >
           <Code aria-hidden className="size-4" />
           View source

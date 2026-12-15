@@ -7,20 +7,14 @@ import { navItems } from "./nav-items";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/75 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
       <Container className="relative flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="group flex items-center gap-2.5 rounded-md font-medium"
+          className="flex min-h-11 items-center font-semibold tracking-tight"
           aria-label={`${site.name}, home`}
         >
-          <span
-            aria-hidden
-            className="grid size-8 place-items-center rounded-lg border border-border-strong bg-surface font-mono text-xs text-accent transition-colors group-hover:border-accent"
-          >
-            {site.initials}
-          </span>
-          <span className="hidden sm:inline">{site.name}</span>
+          {site.name}
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
@@ -29,7 +23,7 @@ export function Header() {
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className="rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:text-foreground"
+                  className="flex min-h-11 items-center px-3 text-small text-muted transition-colors hover:text-foreground"
                 >
                   {item.label}
                 </a>

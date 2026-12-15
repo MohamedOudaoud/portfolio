@@ -37,16 +37,16 @@ export function MobileNav() {
         id={panelId}
         aria-label="Mobile"
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-border bg-background/95 backdrop-blur-md"
+        className="absolute inset-x-0 top-full border-b border-border bg-background"
       >
-        <ul className="mx-auto flex max-w-6xl flex-col px-5 py-3 sm:px-8">
+        <ul className="mx-auto flex max-w-5xl flex-col px-5 py-3 sm:px-8">
           {navItems.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  "flex min-h-12 items-center rounded-lg px-2 text-base text-muted",
+                  "flex min-h-12 items-center rounded-control px-2 text-body text-muted",
                   "transition-colors hover:text-foreground",
                 )}
               >
