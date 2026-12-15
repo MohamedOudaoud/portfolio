@@ -1,0 +1,48 @@
+---
+title: "Sample CI/CD pipeline"
+summary: "TODO: one or two sentences on what was automated and what it changed."
+date: "2025-12"
+role: "TODO: e.g. DevOps lead in a team of 3"
+context: school
+stack: ["Docker", "GitHub Actions", "Linux"]
+featured: false
+order: 3
+---
+
+## Context
+
+TODO: the project this pipeline served.
+
+## Problem
+
+TODO: what went wrong with manual builds and deploys.
+
+## My role
+
+TODO: what you set up.
+
+## Stack
+
+TODO: tools and why.
+
+## Features
+
+- TODO: first step of the pipeline
+- TODO: second step
+
+## Hardest challenge
+
+TODO: e.g. making builds reproducible.
+
+```yaml title=".github/workflows/ci.yml"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t app .
+```
+
+## Result
+
+TODO: build time, fewer failed deploys, what you learned.

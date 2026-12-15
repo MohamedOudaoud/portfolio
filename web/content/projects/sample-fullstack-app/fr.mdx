@@ -1,0 +1,53 @@
+---
+title: "Exemple d’application full-stack"
+summary: "TODO : une ou deux phrases sur ce que fait l’application et pour qui."
+date: "2026-06"
+role: "TODO : p. ex. développeur full-stack, équipe de 4"
+context: school
+stack: ["Spring Boot", "PostgreSQL", "React", "TypeScript"]
+featured: true
+order: 1
+repo: "https://github.com/TODO/sample-fullstack-app"
+---
+
+## Contexte
+
+TODO : d’où vient ce projet (cours, club, besoin personnel) et quand.
+
+## Problème
+
+TODO : le problème des utilisateurs, en un court paragraphe.
+
+## Mon rôle
+
+TODO : ce que vous avez fait vous-même, distinct de l’équipe.
+
+## Stack
+
+TODO : les technologies principales et pourquoi vous les avez choisies.
+
+## Fonctionnalités
+
+- TODO : première fonctionnalité
+- TODO : deuxième fonctionnalité
+- TODO : troisième fonctionnalité
+
+## Difficulté principale
+
+TODO : le problème technique le plus difficile et comment vous l’avez résolu. Un court extrait aide :
+
+```java title="BookingService.java"
+@Transactional
+public Booking book(Long slotId, Long userId) {
+    Slot slot = slots.findByIdForUpdate(slotId)
+        .orElseThrow(() -> new NotFoundException("slot", slotId));
+    if (slot.isTaken()) {
+        throw new ConflictException("Slot already booked");
+    }
+    return bookings.save(new Booking(slot, userId));
+}
+```
+
+## Résultat
+
+TODO : ce qui en est sorti (utilisateurs, note, performances, ce que vous avez appris).

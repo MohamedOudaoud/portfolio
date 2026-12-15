@@ -1,0 +1,53 @@
+---
+title: "Sample full-stack app"
+summary: "TODO: one or two sentences saying what the app does and for whom."
+date: "2026-06"
+role: "TODO: e.g. Full-stack developer, team of 4"
+context: school
+stack: ["Spring Boot", "PostgreSQL", "React", "TypeScript"]
+featured: true
+order: 1
+repo: "https://github.com/TODO/sample-fullstack-app"
+---
+
+## Context
+
+TODO: where this project comes from (course, club, personal need) and when.
+
+## Problem
+
+TODO: the problem the users had, in one short paragraph.
+
+## My role
+
+TODO: what you did yourself, distinct from the team.
+
+## Stack
+
+TODO: the main technologies and why you chose them.
+
+## Features
+
+- TODO: first feature
+- TODO: second feature
+- TODO: third feature
+
+## Hardest challenge
+
+TODO: the hardest technical problem and how you solved it. A short snippet helps:
+
+```java title="BookingService.java"
+@Transactional
+public Booking book(Long slotId, Long userId) {
+    Slot slot = slots.findByIdForUpdate(slotId)
+        .orElseThrow(() -> new NotFoundException("slot", slotId));
+    if (slot.isTaken()) {
+        throw new ConflictException("Slot already booked");
+    }
+    return bookings.save(new Booking(slot, userId));
+}
+```
+
+## Result
+
+TODO: what came out of it (users, grade, performance, what you learned).

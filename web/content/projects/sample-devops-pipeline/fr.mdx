@@ -1,0 +1,48 @@
+---
+title: "Exemple de pipeline CI/CD"
+summary: "TODO : une ou deux phrases sur ce qui a été automatisé et ce que cela a changé."
+date: "2025-12"
+role: "TODO : p. ex. responsable DevOps dans une équipe de 3"
+context: school
+stack: ["Docker", "GitHub Actions", "Linux"]
+featured: false
+order: 3
+---
+
+## Contexte
+
+TODO : le projet que servait ce pipeline.
+
+## Problème
+
+TODO : ce qui n’allait pas avec les builds et déploiements manuels.
+
+## Mon rôle
+
+TODO : ce que vous avez mis en place.
+
+## Stack
+
+TODO : outils, et pourquoi.
+
+## Fonctionnalités
+
+- TODO : première étape du pipeline
+- TODO : deuxième étape
+
+## Difficulté principale
+
+TODO : p. ex. rendre les builds reproductibles.
+
+```yaml title=".github/workflows/ci.yml"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t app .
+```
+
+## Résultat
+
+TODO : temps de build, moins de déploiements ratés, ce que vous avez appris.

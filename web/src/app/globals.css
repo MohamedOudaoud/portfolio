@@ -141,3 +141,54 @@
     cursor: pointer;
   }
 }
+
+/*
+ * MDX project bodies. Minimal rhythm only: the case-study typography is
+ * designed in Phase 6.
+ */
+@layer components {
+  .project-body > * + * {
+    margin-top: 1.25em;
+  }
+
+  .project-body h2 {
+    @apply mt-12 text-heading font-semibold text-balance;
+  }
+
+  .project-body h3 {
+    @apply mt-8 text-lead font-semibold;
+  }
+
+  .project-body ul {
+    @apply list-disc pl-6;
+  }
+
+  .project-body ol {
+    @apply list-decimal pl-6;
+  }
+
+  .project-body li + li {
+    @apply mt-2;
+  }
+
+  .project-body :not(pre) > code {
+    @apply rounded-control bg-surface-2 px-1.5 py-0.5 font-mono text-[0.9em];
+  }
+
+  .project-body pre {
+    @apply overflow-x-auto rounded-card border border-border bg-surface-2 p-4 font-mono text-small;
+  }
+
+  /* rehype-pretty-code emits both Shiki themes as variables; pick one per theme. */
+  .project-body pre [data-line] span {
+    color: var(--shiki-light);
+  }
+
+  .dark .project-body pre [data-line] span {
+    color: var(--shiki-dark);
+  }
+
+  .project-body [data-rehype-pretty-code-title] {
+    @apply mb-2 font-mono text-small text-muted;
+  }
+}

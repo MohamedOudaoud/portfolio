@@ -1,0 +1,51 @@
+---
+title: "Sample AI assistant"
+summary: "TODO: one or two sentences saying what the assistant answers and from which data."
+date: "2026-09"
+role: "TODO: e.g. Solo project"
+context: personal
+stack: ["Spring AI", "pgvector", "Next.js"]
+featured: true
+order: 2
+---
+
+## Context
+
+TODO: why you built it.
+
+## Problem
+
+TODO: what was hard to find or slow to do before.
+
+## My role
+
+TODO: design, backend, frontend, deployment: what you owned.
+
+## Stack
+
+TODO: model, embeddings, vector store, and why.
+
+## Features
+
+- TODO: first feature
+- TODO: second feature
+
+## Hardest challenge
+
+TODO: e.g. keeping answers grounded in the retrieved documents.
+
+```ts title="ask.ts"
+export async function ask(question: string): Promise<Answer> {
+  const res = await fetch("/api/ask", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question }),
+  });
+  if (!res.ok) throw new Error(`Ask failed: ${res.status}`);
+  return res.json();
+}
+```
+
+## Result
+
+TODO: what came out of it.

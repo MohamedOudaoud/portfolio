@@ -1,0 +1,51 @@
+---
+title: "Exemple d’assistant IA"
+summary: "TODO : une ou deux phrases sur ce à quoi l’assistant répond et à partir de quelles données."
+date: "2026-09"
+role: "TODO : p. ex. projet en solo"
+context: personal
+stack: ["Spring AI", "pgvector", "Next.js"]
+featured: true
+order: 2
+---
+
+## Contexte
+
+TODO : pourquoi vous l’avez construit.
+
+## Problème
+
+TODO : ce qui était difficile à trouver ou lent à faire avant.
+
+## Mon rôle
+
+TODO : conception, backend, frontend, déploiement : ce dont vous étiez responsable.
+
+## Stack
+
+TODO : modèle, embeddings, base vectorielle, et pourquoi.
+
+## Fonctionnalités
+
+- TODO : première fonctionnalité
+- TODO : deuxième fonctionnalité
+
+## Difficulté principale
+
+TODO : p. ex. garder les réponses fondées sur les documents retrouvés.
+
+```ts title="ask.ts"
+export async function ask(question: string): Promise<Answer> {
+  const res = await fetch("/api/ask", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question }),
+  });
+  if (!res.ok) throw new Error(`Ask failed: ${res.status}`);
+  return res.json();
+}
+```
+
+## Résultat
+
+TODO : ce qui en est sorti.
