@@ -3,6 +3,7 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Container } from "@/components/ui/container";
 import { Link } from "@/i18n/navigation";
 import { sectionIds, site } from "@/lib/site";
+import { DesktopNav } from "./desktop-nav";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileNav, type NavItem } from "./mobile-nav";
 
@@ -10,6 +11,7 @@ export async function Header() {
   const t = await getTranslations();
   // Hrefs point at the home page so the nav also works from other pages.
   const items: NavItem[] = sectionIds.map((id) => ({
+    id,
     href: `/#${id}`,
     label: t(`nav.${id}`),
   }));
@@ -25,20 +27,7 @@ export async function Header() {
           {site.name}
         </Link>
 
-        <nav aria-label={t("nav.label")} className="hidden md:block">
-          <ul className="flex items-center gap-1">
-            {items.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="flex min-h-11 items-center px-3 text-small text-muted transition-colors hover:text-foreground"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <DesktopNav items={items} label={t("nav.label")} />
 
         <div className="flex items-center gap-1">
           <LocaleSwitcher target={t("localeSwitcher.target")} title={t("localeSwitcher.label")} />

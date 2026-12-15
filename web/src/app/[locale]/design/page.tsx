@@ -1,10 +1,10 @@
 import { Download } from "lucide-react";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink, buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { TextField } from "@/components/ui/field";
+import { Row } from "@/components/ui/row";
 import { Section } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 
@@ -147,15 +147,6 @@ function ThemePanel({ theme, title }: { theme: "light" | "dark"; title: string }
       <div className="mt-8">
         <SwatchRow theme={theme} />
       </div>
-    </div>
-  );
-}
-
-function Row({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="grid gap-3 border-t border-border py-6 sm:grid-cols-[10rem_1fr] sm:gap-8">
-      <p className="text-small text-muted">{label}</p>
-      <div>{children}</div>
     </div>
   );
 }

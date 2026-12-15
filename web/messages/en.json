@@ -29,8 +29,41 @@
     "email": "Email",
     "viewSource": "View source"
   },
-  "home": {
-    "placeholderTitle": "The home page is being rebuilt.",
-    "placeholderBody": "Review the design system on the <link>style tile</link>."
+  "hero": {
+    "viewProjects": "View projects",
+    "contact": "Get in touch"
+  },
+  "about": {
+    "facts": "Quick facts",
+    "location": "Location"
+  },
+  "projects": {
+    "description": "A few things I built, and what I did on each.",
+    "code": "Code",
+    "demo": "Live demo",
+    "codeLabel": "Source code of {title}",
+    "demoLabel": "Live demo of {title}",
+    "context": {
+      "school": "School project",
+      "personal": "Personal project",
+      "internship": "Internship",
+      "hackathon": "Hackathon",
+      "freelance": "Freelance"
+    }
+  },
+  "experience": {
+    "present": "Present"
+  },
+  "skills": {
+    "description": "What I use, grouped by where it sits in an app."
+  },
+  "education": {
+    "title": "Education"
+  },
+  "certifications": {
+    "title": "Certifications"
+  },
+  "contact": {
+    "description": "Email is the quickest way to reach me."
   }
 }

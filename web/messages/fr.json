@@ -29,8 +29,41 @@
     "email": "E-mail",
     "viewSource": "Voir le code source"
   },
-  "home": {
-    "placeholderTitle": "La page d’accueil est en cours de refonte.",
-    "placeholderBody": "Consultez le système de design sur la <link>planche de style</link>."
+  "hero": {
+    "viewProjects": "Voir les projets",
+    "contact": "Me contacter"
+  },
+  "about": {
+    "facts": "En bref",
+    "location": "Ville"
+  },
+  "projects": {
+    "description": "Quelques réalisations, et ce que j’ai fait sur chacune.",
+    "code": "Code",
+    "demo": "Démo",
+    "codeLabel": "Code source de {title}",
+    "demoLabel": "Démo de {title}",
+    "context": {
+      "school": "Projet d’école",
+      "personal": "Projet personnel",
+      "internship": "Stage",
+      "hackathon": "Hackathon",
+      "freelance": "Freelance"
+    }
+  },
+  "experience": {
+    "present": "Aujourd’hui"
+  },
+  "skills": {
+    "description": "Ce que j’utilise, regroupé par couche d’une application."
+  },
+  "education": {
+    "title": "Formation"
+  },
+  "certifications": {
+    "title": "Certifications"
+  },
+  "contact": {
+    "description": "Le plus rapide pour me joindre, c’est l’e-mail."
   }
 }
