@@ -37,7 +37,7 @@ const components: MDXComponents = {
 /**
  * Renders a project's MDX body. Compilation and highlighting happen once at
  * build time: the result is cached like the files it comes from.
- * Typography is minimal until the case-study pages (Phase 6).
+ * Typography lives in `.project-body` (globals.css).
  */
 export async function ProjectBody({ source }: { source: string }) {
   "use cache";

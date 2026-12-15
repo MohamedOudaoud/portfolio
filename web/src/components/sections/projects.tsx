@@ -4,6 +4,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { GitHubIcon } from "@/components/icons/brand-icons";
 import { Badge } from "@/components/ui/badge";
 import { Section } from "@/components/ui/section";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatYear } from "@/lib/dates";
 import { getFeaturedProjects } from "@/lib/projects";
@@ -12,7 +13,10 @@ import { cn } from "@/lib/utils";
 const linkClass =
   "inline-flex min-h-11 items-center gap-1.5 text-small text-accent underline-offset-4 hover:text-accent-strong hover:underline [&_svg]:size-4";
 
-/** Featured projects as rows. Rows link to their case study from Phase 6. */
+/**
+ * Featured projects as rows. The title links to the case study and its hit area
+ * is stretched over the whole row; Code/Demo links sit above it.
+ */
 export async function Projects({ locale }: { locale: Locale }) {
   const [t, format, projects] = await Promise.all([
     getTranslations("projects"),
@@ -27,7 +31,7 @@ export async function Projects({ locale }: { locale: Locale }) {
         {projects.map((project) => (
           <li
             key={project.slug}
-            className="grid gap-4 border-t border-border py-8 sm:grid-cols-[12rem_1fr_auto] sm:items-start sm:gap-8"
+            className="group relative grid gap-4 border-t border-border py-8 sm:grid-cols-[12rem_1fr_auto] sm:items-start sm:gap-8"
           >
             <div
               aria-hidden
@@ -49,7 +53,14 @@ export async function Projects({ locale }: { locale: Locale }) {
             </div>
 
             <div>
-              <h3 className="text-heading font-semibold text-balance">{project.title}</h3>
+              <h3 className="text-heading font-semibold text-balance">
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="underline-offset-4 group-hover:text-accent group-hover:underline after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-card focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent"
+                >
+                  {project.title}
+                </Link>
+              </h3>
               <p className="mt-1 text-pretty text-muted">{project.summary}</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
@@ -59,7 +70,7 @@ export async function Projects({ locale }: { locale: Locale }) {
                 ))}
               </ul>
               {(project.repo || project.demo) && (
-                <div className="mt-2 flex flex-wrap gap-x-5">
+                <div className="relative z-10 mt-2 flex w-fit flex-wrap gap-x-5">
                   {project.repo && (
                     <a
                       href={project.repo}

@@ -127,3 +127,17 @@ export async function getProject(locale: Locale, slug: string): Promise<Project 
   const entry = projects[locale].find(({ summary }) => summary.slug === slug);
   return entry ? { ...entry.summary, body: entry.body } : null;
 }
+
+/**
+ * The projects before and after `slug` in the list order, for the
+ * previous/next links at the bottom of a case study. No wrap-around.
+ */
+export async function getAdjacentProjects(
+  locale: Locale,
+  slug: string,
+): Promise<{ previous: ProjectSummary | null; next: ProjectSummary | null }> {
+  const projects = await getAllProjects(locale);
+  const index = projects.findIndex((project) => project.slug === slug);
+  if (index === -1) return { previous: null, next: null };
+  return { previous: projects[index - 1] ?? null, next: projects[index + 1] ?? null };
+}

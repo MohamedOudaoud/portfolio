@@ -51,6 +51,18 @@
       "freelance": "Freelance"
     }
   },
+  "project": {
+    "back": "Tous les projets",
+    "role": "Rôle",
+    "context": "Cadre",
+    "date": "Date",
+    "stack": "Technologies",
+    "code": "Code source",
+    "demo": "Démo en ligne",
+    "siblings": "Autres projets",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
   "experience": {
     "present": "Aujourd’hui"
   },
@@ -65,5 +77,11 @@
   },
   "contact": {
     "description": "Le plus rapide pour me joindre, c’est l’e-mail."
+  },
+  "notFound": {
+    "metaTitle": "Page introuvable",
+    "title": "Cette page n’existe pas",
+    "description": "Le lien est peut-être erroné, ou la page a été déplacée.",
+    "home": "Retour à l’accueil"
   }
 }
