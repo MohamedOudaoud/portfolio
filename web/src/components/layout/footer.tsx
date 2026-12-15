@@ -1,0 +1,64 @@
+import { Code, Mail } from "lucide-react";
+import { cacheLife } from "next/cache";
+import { GitHubIcon, LinkedInIcon } from "@/components/icons/brand-icons";
+import { buttonVariants } from "@/components/ui/button";
+import { Container } from "@/components/ui/container";
+import { site } from "@/lib/site";
+
+/**
+ * Cache Components forbids reading the clock during prerender, so the year is
+ * computed in a cached function (refreshed at most yearly / on each deploy).
+ */
+async function currentYear() {
+  "use cache";
+  cacheLife("max");
+  return new Date().getFullYear();
+}
+
+const socials = [
+  { label: "GitHub", href: site.links.github, Icon: GitHubIcon },
+  { label: "LinkedIn", href: site.links.linkedin, Icon: LinkedInIcon },
+  { label: "Email", href: `mailto:${site.links.email}`, Icon: Mail },
+];
+
+export async function Footer() {
+  const year = await currentYear();
+
+  return (
+    <footer className="border-t border-border">
+      <Container className="flex flex-col items-center justify-between gap-6 py-10 sm:flex-row">
+        <p className="text-sm text-muted">
+          © {year} {site.name}
+        </p>
+
+        <ul className="flex items-center gap-1">
+          {socials.map(({ label, href, Icon }) => (
+            <li key={label}>
+              <a
+                href={href}
+                aria-label={label}
+                title={label}
+                className={buttonVariants({ variant: "ghost", size: "icon" })}
+                {...(href.startsWith("http")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                <Icon />
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href={site.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-accent"
+        >
+          <Code aria-hidden className="size-4" />
+          View source
+        </a>
+      </Container>
+    </footer>
+  );
+}
