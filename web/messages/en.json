@@ -76,7 +76,30 @@
     "title": "Certifications"
   },
   "contact": {
-    "description": "Email is the quickest way to reach me."
+    "description": "Tell me about an internship, a project or anything else you have in mind.",
+    "direct": "Or write to me directly",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "emailPlaceholder": "you@company.com",
+      "message": "Message",
+      "messageHint": "At least {min} characters.",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "successTitle": "Message sent, thank you.",
+      "successBody": "I read every message and will reply to the address you gave.",
+      "sendAnother": "Send another message",
+      "errors": {
+        "nameShort": "Enter your name.",
+        "nameLong": "Use 100 characters or fewer.",
+        "emailInvalid": "Enter a valid email address, like you@company.com.",
+        "messageShort": "Write at least 20 characters so I know what it is about.",
+        "messageLong": "Keep it under 5,000 characters.",
+        "rateLimited": "You have sent several messages in a short time. Try again in a few minutes, or email me at {email}.",
+        "unavailable": "The form is not available right now. Please email me at {email}.",
+        "failed": "Your message could not be sent. Try again, or email me at {email}."
+      }
+    }
   },
   "notFound": {
     "metaTitle": "Page not found",

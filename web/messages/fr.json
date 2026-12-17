@@ -76,7 +76,30 @@
     "title": "Certifications"
   },
   "contact": {
-    "description": "Le plus rapide pour me joindre, c’est l’e-mail."
+    "description": "Parlez-moi d’un stage, d’un projet ou de toute autre idée.",
+    "direct": "Ou écrivez-moi directement",
+    "form": {
+      "name": "Nom",
+      "email": "E-mail",
+      "emailPlaceholder": "vous@entreprise.com",
+      "message": "Message",
+      "messageHint": "{min} caractères minimum.",
+      "submit": "Envoyer le message",
+      "sending": "Envoi…",
+      "successTitle": "Message envoyé, merci.",
+      "successBody": "Je lis chaque message et réponds à l’adresse indiquée.",
+      "sendAnother": "Envoyer un autre message",
+      "errors": {
+        "nameShort": "Indiquez votre nom.",
+        "nameLong": "100 caractères maximum.",
+        "emailInvalid": "Saisissez une adresse e-mail valide, par exemple vous@entreprise.com.",
+        "messageShort": "Écrivez au moins 20 caractères pour que je sache de quoi il s’agit.",
+        "messageLong": "5 000 caractères maximum.",
+        "rateLimited": "Vous avez envoyé plusieurs messages en peu de temps. Réessayez dans quelques minutes ou écrivez-moi à {email}.",
+        "unavailable": "Le formulaire n’est pas disponible pour le moment. Écrivez-moi à {email}.",
+        "failed": "Votre message n’a pas pu être envoyé. Réessayez ou écrivez-moi à {email}."
+      }
+    }
   },
   "notFound": {
     "metaTitle": "Page introuvable",
