@@ -21,7 +21,7 @@ export default async function Home() {
       <Skills locale={locale} />
       <Education locale={locale} />
       <Certifications locale={locale} />
-      <Contact />
+      <Contact locale={locale} />
     </PageTransition>
   );
 }

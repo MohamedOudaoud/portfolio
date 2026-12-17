@@ -54,3 +54,14 @@ Put images in `public/images/projects/<slug>/` and reference them from the root,
 ## Other content
 
 Profile, experience, skills, education and certifications are typed data in `src/content/*.ts`, with an `en` and a `fr` entry each. TypeScript reports an error if one language is missing.
+
+## CV
+
+The "Download CV" buttons serve a static PDF per language:
+
+```
+public/cv/cv-en.pdf   → saved as Mohamed-Oudaoud-CV-EN.pdf
+public/cv/cv-fr.pdf   → saved as Mohamed-Oudaoud-CV-FR.pdf
+```
+
+The files in the repo are placeholders. Replace them with your real CVs under the same names; nothing else needs to change.

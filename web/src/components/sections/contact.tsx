@@ -2,11 +2,13 @@ import { getTranslations } from "next-intl/server";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons/brand-icons";
 import { ButtonLink } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
+import type { Locale } from "@/i18n/routing";
 import { site } from "@/lib/site";
+import { CvLink } from "./cv-link";
 import { ContactForm } from "./contact-form";
 
-/** Contact form, with direct email and profile links beside it. */
-export async function Contact() {
+/** Contact form, with direct email, profile links and the CV beside it. */
+export async function Contact({ locale }: { locale: Locale }) {
   const t = await getTranslations();
 
   return (
@@ -32,6 +34,7 @@ export async function Contact() {
               <GitHubIcon />
               GitHub
             </ButtonLink>
+            <CvLink locale={locale} variant="secondary" />
           </div>
         </div>
       </div>

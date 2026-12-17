@@ -4,7 +4,8 @@
     "description": "Portfolio of Mohamed Oudaoud, software engineering student at ENSA Agadir. Full-stack web development with Spring Boot and React, with an interest in AI."
   },
   "common": {
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "downloadCv": "Download CV"
   },
   "nav": {
     "label": "Main",
@@ -30,8 +31,7 @@
     "viewSource": "View source"
   },
   "hero": {
-    "viewProjects": "View projects",
-    "contact": "Get in touch"
+    "viewProjects": "View projects"
   },
   "about": {
     "facts": "Quick facts",

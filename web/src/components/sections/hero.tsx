@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { GridBackground } from "@/components/motion/grid-background";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { CvLink } from "./cv-link";
 import { getProfile } from "@/content/profile";
 import type { Locale } from "@/i18n/routing";
 
@@ -37,13 +38,11 @@ export async function Hero({ locale }: { locale: Locale }) {
           <ButtonLink href="#projects" variant="on-field">
             {t("viewProjects")}
           </ButtonLink>
-          <ButtonLink
-            href="#contact"
+          <CvLink
+            locale={locale}
             variant="ghost"
             className="border border-field-muted text-on-field hover:bg-on-field hover:text-field"
-          >
-            {t("contact")}
-          </ButtonLink>
+          />
         </div>
       </div>
     </Container>

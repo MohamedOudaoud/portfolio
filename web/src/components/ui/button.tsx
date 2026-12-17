@@ -2,13 +2,13 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "secondary" | "ghost" | "on-field";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "on-field";
 type Size = "md" | "sm" | "icon";
 
 const base =
   "inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-medium whitespace-nowrap transition-colors duration-150 ease-out disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0";
 
-const variants: Record<Variant, string> = {
+const variants: Record<ButtonVariant, string> = {
   primary: "bg-accent text-accent-foreground hover:bg-accent-strong",
   secondary: "border border-border-strong text-foreground hover:border-foreground",
   ghost: "text-muted hover:bg-surface-2 hover:text-foreground",
@@ -27,17 +27,17 @@ export function buttonVariants({
   variant = "primary",
   size = "md",
   className,
-}: { variant?: Variant; size?: Size; className?: string } = {}) {
+}: { variant?: ButtonVariant; size?: Size; className?: string } = {}) {
   return cn(base, variants[variant], sizes[size], className);
 }
 
-type ButtonProps = ComponentProps<"button"> & { variant?: Variant; size?: Size };
+type ButtonProps = ComponentProps<"button"> & { variant?: ButtonVariant; size?: Size };
 
 export function Button({ variant, size, className, type = "button", ...props }: ButtonProps) {
   return <button type={type} className={buttonVariants({ variant, size, className })} {...props} />;
 }
 
-type ButtonLinkProps = ComponentProps<typeof Link> & { variant?: Variant; size?: Size };
+type ButtonLinkProps = ComponentProps<typeof Link> & { variant?: ButtonVariant; size?: Size };
 
 /** A link styled as a button. External URLs open in a new tab. */
 export function ButtonLink({ variant, size, className, href, ...props }: ButtonLinkProps) {
