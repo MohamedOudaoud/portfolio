@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { GitHubIcon } from "@/components/icons/brand-icons";
+import { PageTransition } from "@/components/motion/page-transition";
 import { ProjectBody } from "@/components/mdx/project-body";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
@@ -59,86 +60,89 @@ export default async function ProjectPage({ params }: Props) {
   ];
 
   return (
-    <Container className="pt-6 pb-16 sm:pt-10 sm:pb-24">
-      <Link
-        href="/#projects"
-        className="-ml-1 inline-flex min-h-11 items-center gap-1.5 px-1 text-small text-muted hover:text-foreground [&_svg]:size-4"
-      >
-        <ArrowLeft aria-hidden />
-        {t("back")}
-      </Link>
+    <PageTransition>
+      <Container className="pt-6 pb-16 sm:pt-10 sm:pb-24">
+        <Link
+          href="/#projects"
+          transitionTypes={["nav-back"]}
+          className="-ml-1 inline-flex min-h-11 items-center gap-1.5 px-1 text-small text-muted hover:text-foreground [&_svg]:size-4"
+        >
+          <ArrowLeft aria-hidden />
+          {t("back")}
+        </Link>
 
-      <article className="mt-6 sm:mt-10">
-        <header>
-          <h1 className="max-w-3xl text-title font-semibold text-balance">{project.title}</h1>
-          <p className="mt-4 max-w-2xl text-lead text-pretty text-muted">{project.summary}</p>
+        <article className="mt-6 sm:mt-10">
+          <header>
+            <h1 className="max-w-3xl text-title font-semibold text-balance">{project.title}</h1>
+            <p className="mt-4 max-w-2xl text-lead text-pretty text-muted">{project.summary}</p>
 
-          {(project.repo || project.demo) && (
-            <div className="mt-8 flex flex-wrap gap-3">
-              {project.repo && (
-                <ButtonLink href={project.repo} variant={project.demo ? "secondary" : "primary"}>
-                  <GitHubIcon aria-hidden />
-                  {t("code")}
-                </ButtonLink>
-              )}
-              {project.demo && (
-                <ButtonLink href={project.demo}>
-                  <ExternalLink aria-hidden />
-                  {t("demo")}
-                </ButtonLink>
-              )}
+            {(project.repo || project.demo) && (
+              <div className="mt-8 flex flex-wrap gap-3">
+                {project.repo && (
+                  <ButtonLink href={project.repo} variant={project.demo ? "secondary" : "primary"}>
+                    <GitHubIcon aria-hidden />
+                    {t("code")}
+                  </ButtonLink>
+                )}
+                {project.demo && (
+                  <ButtonLink href={project.demo}>
+                    <ExternalLink aria-hidden />
+                    {t("demo")}
+                  </ButtonLink>
+                )}
+              </div>
+            )}
+
+            <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 border-y border-border py-6 lg:grid-cols-[1fr_1fr_1fr_1.5fr]">
+              {meta.map(({ label, value }, i) => (
+                <div key={label} className={cn(i === 0 && "col-span-2 sm:col-span-1")}>
+                  <dt className="text-small text-muted">{label}</dt>
+                  <dd className="mt-1 text-pretty">{value}</dd>
+                </div>
+              ))}
+              <div className="col-span-2 sm:col-span-1">
+                <dt className="text-small text-muted">{t("stack")}</dt>
+                <dd className="mt-1.5">
+                  <ul className="flex flex-wrap gap-2">
+                    {project.stack.map((tech) => (
+                      <li key={tech}>
+                        <Badge>{tech}</Badge>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+          </header>
+
+          {project.cover && (
+            <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-card bg-surface-2">
+              <Image
+                src={project.cover}
+                alt=""
+                fill
+                priority
+                sizes="(min-width: 1024px) 64rem, 100vw"
+                className="object-cover"
+              />
             </div>
           )}
 
-          <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 border-y border-border py-6 lg:grid-cols-[1fr_1fr_1fr_1.5fr]">
-            {meta.map(({ label, value }, i) => (
-              <div key={label} className={cn(i === 0 && "col-span-2 sm:col-span-1")}>
-                <dt className="text-small text-muted">{label}</dt>
-                <dd className="mt-1 text-pretty">{value}</dd>
-              </div>
-            ))}
-            <div className="col-span-2 sm:col-span-1">
-              <dt className="text-small text-muted">{t("stack")}</dt>
-              <dd className="mt-1.5">
-                <ul className="flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <li key={tech}>
-                      <Badge>{tech}</Badge>
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          </dl>
-        </header>
-
-        {project.cover && (
-          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-card bg-surface-2">
-            <Image
-              src={project.cover}
-              alt=""
-              fill
-              priority
-              sizes="(min-width: 1024px) 64rem, 100vw"
-              className="object-cover"
-            />
+          <div className="mt-4 max-w-[68ch]">
+            <ProjectBody source={project.body} />
           </div>
+        </article>
+
+        {(siblings.previous || siblings.next) && (
+          <nav aria-label={t("siblings")} className="mt-16 sm:mt-24">
+            <ul className="grid border-t border-border sm:grid-cols-2">
+              <SiblingLink project={siblings.previous} label={t("previous")} direction="previous" />
+              <SiblingLink project={siblings.next} label={t("next")} direction="next" />
+            </ul>
+          </nav>
         )}
-
-        <div className="mt-4 max-w-[68ch]">
-          <ProjectBody source={project.body} />
-        </div>
-      </article>
-
-      {(siblings.previous || siblings.next) && (
-        <nav aria-label={t("siblings")} className="mt-16 sm:mt-24">
-          <ul className="grid border-t border-border sm:grid-cols-2">
-            <SiblingLink project={siblings.previous} label={t("previous")} direction="previous" />
-            <SiblingLink project={siblings.next} label={t("next")} direction="next" />
-          </ul>
-        </nav>
-      )}
-    </Container>
+      </Container>
+    </PageTransition>
   );
 }
 
@@ -164,6 +168,7 @@ function SiblingLink({
       <Link
         href={`/projects/${project.slug}`}
         rel={direction === "previous" ? "prev" : "next"}
+        transitionTypes={[direction === "previous" ? "nav-back" : "nav-forward"]}
         className={cn("group block py-6 sm:py-8", direction === "previous" ? "sm:pr-8" : "sm:pl-8")}
       >
         <span className="block text-small text-muted">{label}</span>

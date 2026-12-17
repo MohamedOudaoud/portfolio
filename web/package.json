@@ -16,6 +16,7 @@
     "clsx": "^2.1.1",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.91.0",
+    "motion": "^15.0.3",
     "next": "16.5.1",
     "next-intl": "^4.17.3",
     "next-mdx-remote": "^6.0.0",

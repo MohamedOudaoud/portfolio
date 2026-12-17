@@ -6,6 +6,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
@@ -41,19 +42,25 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
     // next-themes sets the theme class on <html> before hydration.
     <html lang={locale} suppressHydrationWarning className={schibsted.variable}>
       <body className="flex min-h-dvh flex-col">
+        <noscript>
+          {/* Scroll reveals start hidden and need JavaScript to appear. */}
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
         <NextIntlClientProvider>
           <ThemeProvider>
-            <a
-              href="#content"
-              className="sr-only z-[100] rounded-control bg-accent px-4 py-2 text-small font-medium text-accent-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-            >
-              {t("skipToContent")}
-            </a>
-            <Header />
-            <main id="content" className="flex-1">
-              {children}
-            </main>
-            <Footer />
+            <MotionProvider>
+              <a
+                href="#content"
+                className="sr-only z-[100] rounded-control bg-accent px-4 py-2 text-small font-medium text-accent-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+              >
+                {t("skipToContent")}
+              </a>
+              <Header />
+              <main id="content" className="flex-1">
+                {children}
+              </main>
+              <Footer />
+            </MotionProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

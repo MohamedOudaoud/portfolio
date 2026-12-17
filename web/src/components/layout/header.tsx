@@ -17,10 +17,16 @@ export async function Header() {
   }));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background">
+    // Named so page transitions slide the content, never the header.
+    <header
+      className="sticky top-0 z-50 border-b border-border bg-background"
+      style={{ viewTransitionName: "site-header" }}
+    >
       <Container className="relative flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
+          // Header links all lead home: from a case study, slide back.
+          transitionTypes={["nav-back"]}
           className="flex min-h-11 items-center font-semibold tracking-tight"
           aria-label={t("nav.home", { name: site.name })}
         >

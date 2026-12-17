@@ -56,6 +56,7 @@ export function MobileNav({ items, navLabel, openLabel, closeLabel }: MobileNavP
             <li key={item.id}>
               <Link
                 href={item.href}
+                transitionTypes={["nav-back"]}
                 aria-current={active === item.id ? "location" : undefined}
                 onClick={() => setOpen(false)}
                 className={cn(

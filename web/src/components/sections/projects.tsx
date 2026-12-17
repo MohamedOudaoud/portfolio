@@ -41,22 +41,29 @@ export async function Projects({ locale }: { locale: Locale }) {
                 !project.cover && "hidden sm:block",
               )}
             >
-              {project.cover && (
+              {project.cover ? (
                 <Image
                   src={project.cover}
                   alt=""
                   fill
                   sizes="(min-width: 640px) 12rem, 100vw"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-700 ease-out-expo motion-safe:group-hover:scale-[1.04]"
                 />
+              ) : (
+                // No cover yet: a small echo of the hero grid, lit on hover.
+                <>
+                  <span className="absolute inset-0 bg-[radial-gradient(var(--border-strong)_1px,transparent_1.5px)] bg-size-[14px_14px] opacity-40" />
+                  <span className="absolute inset-0 bg-[radial-gradient(var(--accent)_1.2px,transparent_1.7px)] bg-size-[14px_14px] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                </>
               )}
             </div>
 
-            <div>
+            <div className="transition-transform duration-500 ease-out-expo motion-safe:group-hover:translate-x-1">
               <h3 className="text-heading font-semibold text-balance">
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="underline-offset-4 group-hover:text-accent group-hover:underline after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-card focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent"
+                  transitionTypes={["nav-forward"]}
+                  className="underline-offset-4 transition-colors group-hover:text-accent group-hover:underline after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-card focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent"
                 >
                   {project.title}
                 </Link>

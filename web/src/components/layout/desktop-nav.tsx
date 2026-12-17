@@ -19,6 +19,7 @@ export function DesktopNav({ items, label }: DesktopNavProps) {
           <li key={item.id}>
             <Link
               href={item.href}
+              transitionTypes={["nav-back"]}
               aria-current={active === item.id ? "location" : undefined}
               className="flex min-h-11 items-center px-3 text-small text-muted transition-colors hover:text-foreground aria-[current=location]:text-foreground"
             >

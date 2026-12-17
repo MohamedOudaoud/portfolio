@@ -108,6 +108,92 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/*
+ * Hero entrance: each line rises in turn, set by `--rise-step` (0, 1, 2…).
+ * Pure CSS so it plays before hydration; skipped entirely for reduced motion.
+ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.875rem;
+  }
+}
+
+@utility rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 0.9s var(--ease-out-expo) both;
+    animation-delay: calc(var(--rise-step, 0) * 90ms + 60ms);
+  }
+}
+
+/*
+ * Page transitions (`PageTransition` + `transitionTypes` on links): content
+ * slides toward where the visitor is going, the header stays put.
+ */
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-slide {
+  from {
+    translate: var(--vt-offset) 0;
+  }
+}
+
+::view-transition {
+  /* Clicks during the short animation reach the live page. */
+  pointer-events: none;
+}
+
+::view-transition-old(.nav-forward),
+::view-transition-old(.nav-back) {
+  animation:
+    150ms ease-in both reverse vt-fade,
+    400ms var(--ease-out-expo) both reverse vt-slide;
+}
+
+::view-transition-new(.nav-forward),
+::view-transition-new(.nav-back) {
+  animation:
+    250ms ease-out 120ms both vt-fade,
+    400ms var(--ease-out-expo) both vt-slide;
+}
+
+::view-transition-old(.nav-forward),
+::view-transition-new(.nav-back) {
+  --vt-offset: -48px;
+}
+
+::view-transition-new(.nav-forward),
+::view-transition-old(.nav-back) {
+  --vt-offset: 48px;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* Reduced motion: keep the crossfade, drop the sideways movement. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.nav-forward),
+  ::view-transition-old(.nav-back),
+  ::view-transition-new(.nav-forward),
+  ::view-transition-new(.nav-back) {
+    --vt-offset: 0px;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

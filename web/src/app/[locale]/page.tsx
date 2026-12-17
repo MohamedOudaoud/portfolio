@@ -1,4 +1,5 @@
 import { getLocale } from "next-intl/server";
+import { PageTransition } from "@/components/motion/page-transition";
 import { About } from "@/components/sections/about";
 import { Certifications } from "@/components/sections/certifications";
 import { Contact } from "@/components/sections/contact";
@@ -12,7 +13,7 @@ export default async function Home() {
   const locale = await getLocale();
 
   return (
-    <>
+    <PageTransition>
       <Hero locale={locale} />
       <About locale={locale} />
       <Projects locale={locale} />
@@ -21,6 +22,6 @@ export default async function Home() {
       <Education locale={locale} />
       <Certifications locale={locale} />
       <Contact />
-    </>
+    </PageTransition>
   );
 }
