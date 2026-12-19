@@ -9,6 +9,7 @@ import { Header } from "@/components/layout/header";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { routing } from "@/i18n/routing";
+import { site, siteUrl } from "@/lib/site";
 import "../globals.css";
 
 const schibsted = Schibsted_Grotesk({
@@ -21,9 +22,20 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+/**
+ * Defaults for every page. Indexable pages replace title, alternates and the
+ * social cards with `pageMetadata()` from `@/lib/seo`.
+ */
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("metadata");
-  return { title: t("title"), description: t("description") };
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: t("title"), template: `%s · ${site.name}` },
+    description: t("description"),
+    applicationName: site.name,
+    authors: [{ name: site.name, url: siteUrl }],
+    creator: site.name,
+  };
 }
 
 export const viewport: Viewport = {

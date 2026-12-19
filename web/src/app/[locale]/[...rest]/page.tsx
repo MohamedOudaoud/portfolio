@@ -6,7 +6,7 @@ import { getTranslations } from "next-intl/server";
 // calls `notFound()`; this route has to give the 404 its title itself.
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("notFound");
-  return { title: t("metaTitle") };
+  return { title: t("metaTitle"), robots: { index: false } };
 }
 
 /**

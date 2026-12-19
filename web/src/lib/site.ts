@@ -15,6 +15,20 @@ export const site = {
   sourceUrl: "https://github.com/TODO/portfolio",
 } as const;
 
+/**
+ * Public origin of the site, without a trailing slash: the single source for
+ * canonical URLs, hreflang links, the sitemap and social images.
+ *
+ * `NEXT_PUBLIC_SITE_URL` wins (set it in Vercel once the domain is known);
+ * Vercel's production hostname is the fallback, then the local dev server.
+ */
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000")
+).replace(/\/+$/, "");
+
 /** Anchors of the home page sections, in display order. */
 export const sectionIds = ["about", "projects", "experience", "skills", "contact"] as const;
 export type SectionId = (typeof sectionIds)[number];

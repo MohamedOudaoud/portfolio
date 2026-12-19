@@ -6,7 +6,7 @@ import { getPathname } from "@/i18n/navigation";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("notFound");
-  return { title: t("metaTitle") };
+  return { title: t("metaTitle"), robots: { index: false } };
 }
 
 /** Rendered for `notFound()` and, through `[...rest]`, for any unknown URL. */

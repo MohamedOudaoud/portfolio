@@ -19,6 +19,7 @@ import {
   getProjectSlugs,
   type ProjectSummary,
 } from "@/lib/projects";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -41,7 +42,15 @@ async function loadProject(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await loadProject(params);
-  return { title: `${project.title}, ${site.name}`, description: project.summary };
+  const title = `${project.title} · ${site.name}`;
+  return pageMetadata({
+    locale: project.locale,
+    pathname: `/projects/${project.slug}`,
+    title,
+    description: project.summary,
+    imageAlt: title,
+    type: "article",
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {
