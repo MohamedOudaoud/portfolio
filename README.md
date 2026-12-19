@@ -5,14 +5,6 @@ Bilingual (English / French) portfolio of a software engineering student at ENSA
 
 It is written for two readers: a recruiter who should understand who I am and what I am looking for in ten seconds, and an engineer who wants to see how the site itself is built. This repository is part of the portfolio, so the code, tests and commit history are meant to be read.
 
-<p>
-  <img src="docs/screenshots/home-light.png" alt="Home page in English, light theme: a Majorelle blue hero with the name, the headline and two buttons, View projects and Download CV" width="100%">
-</p>
-<p>
-  <img src="docs/screenshots/home-dark-fr.png" alt="Home page in French, dark theme" width="68%">
-  <img src="docs/screenshots/home-mobile-dark.png" alt="Home page on a phone, dark theme" width="29%">
-</p>
-
 ## Features
 
 - **Two languages, one URL each**: English at `/`, French at `/fr`. No redirect based on the browser language, so a shared link always opens in the language it was shared in. The language switcher keeps the current page.
