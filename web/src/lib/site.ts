@@ -5,14 +5,12 @@
 export const site = {
   name: "Mohamed Oudaoud",
   initials: "MO",
-  // TODO: replace with your real profile URLs and the email you want to show.
   links: {
-    github: "https://github.com/TODO",
-    linkedin: "https://www.linkedin.com/in/TODO",
-    email: "TODO@example.com",
+    github: "https://github.com/MohamedOudaoud",
+    linkedin: "https://www.linkedin.com/in/mohamed-oudaoud/",
+    email: "mohamedoudaoud10@gmail.com",
   },
-  // TODO: update once the public GitHub repo exists.
-  sourceUrl: "https://github.com/TODO/portfolio",
+  sourceUrl: "https://github.com/MohamedOudaoud/portfolio",
 } as const;
 
 /**
