@@ -33,7 +33,6 @@ It is written for two readers: a recruiter who should understand who I am and wh
 ```
 .
 ├─ .github/workflows/ci.yml    lint → typecheck → format → test → build
-├─ docs/screenshots/           images used in this README
 ├─ api/                        v2: "Ask my portfolio" assistant (not started)
 └─ web/                        the site
    ├─ content/projects/<slug>/{en,fr}.mdx   case studies (see content/README.md)
