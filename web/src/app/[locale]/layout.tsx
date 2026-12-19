@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -75,6 +76,8 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             </MotionProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
+        {/* Cookieless page views. The script is served by Vercel, so skip it elsewhere. */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );

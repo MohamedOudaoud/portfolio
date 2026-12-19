@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -22,11 +22,16 @@ export function MobileNav({ items, navLabel, openLabel, closeLabel }: MobileNavP
   const panelId = useId();
   const ids = useMemo(() => items.map((item) => item.id), [items]);
   const active = useActiveSection(ids);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      // The focused link is about to be hidden: hand focus back to the toggle.
+      if (panelRef.current?.contains(document.activeElement)) buttonRef.current?.focus();
+      setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -35,6 +40,7 @@ export function MobileNav({ items, navLabel, openLabel, closeLabel }: MobileNavP
   return (
     <div className="md:hidden">
       <button
+        ref={buttonRef}
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
@@ -46,6 +52,7 @@ export function MobileNav({ items, navLabel, openLabel, closeLabel }: MobileNavP
       </button>
 
       <nav
+        ref={panelRef}
         id={panelId}
         aria-label={navLabel}
         hidden={!open}

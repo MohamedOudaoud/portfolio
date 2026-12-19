@@ -4,7 +4,8 @@ import { headers } from "next/headers";
 import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { takeToken } from "./rate-limit";
-import { type ContactState, honeypotField, readContactForm, validateContact } from "./schema";
+import { type ContactState, honeypotField, readContactForm } from "./form";
+import { validateContact } from "./schema";
 import { sendContactEmail } from "./send-email";
 
 /**

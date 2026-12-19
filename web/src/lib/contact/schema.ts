@@ -1,11 +1,13 @@
-import { z } from "zod";
-
-/** Limits shared by the form's HTML attributes and the zod schema. */
-export const contactLimits = {
-  name: { min: 2, max: 100 },
-  email: { max: 254 },
-  message: { min: 20, max: 5000 },
-} as const;
+// zod/mini: same validation as classic zod, but tree-shakable. The contact form
+// loads this module on demand, so zod is not part of the page's first JavaScript.
+import * as z from "zod/mini";
+import {
+  type ContactField,
+  type ContactValues,
+  contactLimits,
+  type FieldErrorKey,
+  type FieldErrors,
+} from "./form";
 
 /**
  * Error messages are i18n keys under `contact.form.errors`, so the same schema
@@ -14,56 +16,29 @@ export const contactLimits = {
 export const contactSchema = z.object({
   name: z
     .string()
-    .trim()
-    .min(contactLimits.name.min, "nameShort")
-    .max(contactLimits.name.max, "nameLong"),
-  email: z
-    .string()
-    .trim()
-    .max(contactLimits.email.max, "emailInvalid")
-    .pipe(z.email("emailInvalid")),
+    .check(
+      z.trim(),
+      z.minLength(contactLimits.name.min, "nameShort"),
+      z.maxLength(contactLimits.name.max, "nameLong"),
+    ),
+  email: z.pipe(
+    z.string().check(z.trim(), z.maxLength(contactLimits.email.max, "emailInvalid")),
+    z.email("emailInvalid"),
+  ),
   message: z
     .string()
-    .trim()
-    .min(contactLimits.message.min, "messageShort")
-    .max(contactLimits.message.max, "messageLong"),
-});
+    .check(
+      z.trim(),
+      z.minLength(contactLimits.message.min, "messageShort"),
+      z.maxLength(contactLimits.message.max, "messageLong"),
+    ),
+} satisfies Record<ContactField, z.ZodMiniType>);
 
 export type ContactInput = z.infer<typeof contactSchema>;
-export type ContactField = keyof ContactInput;
-export type FieldErrorKey =
-  "nameShort" | "nameLong" | "emailInvalid" | "messageShort" | "messageLong";
-export type FieldErrors = Partial<Record<ContactField, FieldErrorKey>>;
-
-/** Name of the honeypot input: hidden from people, filled in by naive bots. */
-export const honeypotField = "website";
-
-export type ContactState =
-  | { status: "idle" }
-  | { status: "success" }
-  | {
-      status: "error";
-      /** Form-level problem, an i18n key under `contact.form.errors`. */
-      error?: "rateLimited" | "unavailable" | "failed";
-      fieldErrors?: FieldErrors;
-      /** Echoed back so the fields keep their content after the action. */
-      values: Record<ContactField, string>;
-    };
-
-export const initialContactState: ContactState = { status: "idle" };
-
-/** Reads the form fields as strings (missing or file values become ""). */
-export function readContactForm(formData: FormData): Record<ContactField, string> {
-  const get = (key: string) => {
-    const value = formData.get(key);
-    return typeof value === "string" ? value : "";
-  };
-  return { name: get("name"), email: get("email"), message: get("message") };
-}
 
 /** Validates raw values and returns either the clean input or one error key per field. */
 export function validateContact(
-  values: Record<ContactField, string>,
+  values: ContactValues,
 ): { success: true; data: ContactInput } | { success: false; fieldErrors: FieldErrors } {
   const result = contactSchema.safeParse(values);
   if (result.success) return { success: true, data: result.data };

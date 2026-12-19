@@ -13,10 +13,31 @@ import {
   honeypotField,
   initialContactState,
   readContactForm,
-  validateContact,
-} from "@/lib/contact/schema";
+} from "@/lib/contact/form";
 
 const fieldOrder: ContactField[] = ["name", "email", "message"];
+
+type Validate = typeof import("@/lib/contact/schema").validateContact;
+
+/**
+ * The zod validator, fetched the first time the visitor focuses or points at
+ * the form so it stays out of the page's first JavaScript. `null` means it
+ * failed to load: the form then submits as is and the server validates.
+ */
+let validator: Validate | null | undefined;
+let validatorRequest: Promise<void> | undefined;
+
+function loadValidator() {
+  validatorRequest ??= import("@/lib/contact/schema").then(
+    (mod) => {
+      validator = mod.validateContact;
+    },
+    () => {
+      validator = null;
+    },
+  );
+  return validatorRequest;
+}
 
 /** The contact form. Remounting it (new `key`) starts a fresh message after a success. */
 export function ContactForm({ email }: { email: string }) {
@@ -45,7 +66,15 @@ function ContactFormInner({ email, onReset }: { email: string; onReset: () => vo
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     const form = event.currentTarget;
-    const result = validateContact(readContactForm(new FormData(form)));
+    if (validator === undefined) {
+      // Submitted before the validator arrived: wait for it, then submit again.
+      event.preventDefault();
+      void loadValidator().then(() => form.requestSubmit());
+      return;
+    }
+    if (validator === null) return; // Let the server validate.
+
+    const result = validator(readContactForm(new FormData(form)));
     if (result.success) {
       setClientErrors(null);
       return; // Let React run the Server Action.
@@ -88,7 +117,14 @@ function ContactFormInner({ email, onReset }: { email: string; onReset: () => vo
   };
 
   return (
-    <form action={formAction} onSubmit={handleSubmit} noValidate className="grid gap-6">
+    <form
+      action={formAction}
+      onSubmit={handleSubmit}
+      onFocus={loadValidator}
+      onPointerEnter={loadValidator}
+      noValidate
+      className="grid gap-6"
+    >
       <div className="grid gap-6 sm:grid-cols-2">
         <TextField
           label={t("name")}
